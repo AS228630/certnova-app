@@ -45,7 +45,7 @@ export async function POST(req: NextRequest) {
     .from('share_links')
     .select('id', { count: 'exact', head: true })
     .gte('created_at', since);
-  if ((count ?? 0) >= 30) return NextResponse.json({ error: 'DAILY_LIMIT_REACHED' }, { status: 429 });
+  if ((count ?? 0) >= 200) return NextResponse.json({ error: 'DAILY_LIMIT_REACHED' }, { status: 429 });
 
   const { data: profile, error: pErr } = await supabase.from('candidate_profiles').select('id').limit(1).maybeSingle();
   if (pErr || !profile) return NextResponse.json({ error: 'CANDIDATE_PROFILE_NOT_FOUND' }, { status: 500 });
